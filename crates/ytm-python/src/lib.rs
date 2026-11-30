@@ -1,6 +1,7 @@
 #[cfg(all(feature = "judge-fixtures", not(debug_assertions)))]
 compile_error!("the judge-fixtures transport cannot be compiled into a release artifact");
 
+mod bridge;
 mod panic_boundary;
 use pyo3::{exceptions::PyRuntimeError, prelude::*};
 use serde::Deserialize;
@@ -203,7 +204,7 @@ impl NativeClient {
         let inner = self.inner.clone();
         let observation = Observation::from_python(progress);
         panic_boundary::catch(AssertUnwindSafe(|| {
-            pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            bridge::future_into_py(py, async move {
                 Ok(
                     match panic_boundary::catch_future(run(
                         inner,
@@ -243,7 +244,7 @@ impl NativeClient {
         // Closure takes effect even if the caller cancels the cleanup awaitable.
         panic_boundary::catch(AssertUnwindSafe(|| {
             inner.close();
-            pyo3_async_runtimes::tokio::future_into_py(py, async move {
+            bridge::future_into_py(py, async move {
                 panic_boundary::catch_future(async move {
                     loop {
                         let notified = inner.changed.notified();
@@ -500,6 +501,12 @@ fn service() -> Result<YtmService, YtmError> {
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     panic_boundary::install();
+    // Runs before finalization tears down thread states; see `bridge`.
+    bridge::install();
+    module.py().import("atexit")?.call_method1(
+        "register",
+        (wrap_pyfunction!(bridge::close_completion_gate, module)?,),
+    )?;
     module.add_class::<NativeClient>()?;
     module.add_class::<NativeProgress>()?;
     module.add("__version__", env!("CARGO_PKG_VERSION"))?;
