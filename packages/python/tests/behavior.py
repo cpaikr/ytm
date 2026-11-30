@@ -3,6 +3,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
@@ -386,7 +387,14 @@ def main():
                 result = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()), "--child", scenario, mode],
                                         cwd=temporary, env=env, text=True, capture_output=True, timeout=15)
                 if result.returncode:
-                    raise AssertionError(f"{mode}/{scenario}:\n{result.stdout}\n{result.stderr}")
+                    # A negative code is a fatal signal (native crash): there is no Python output.
+                    status = f"exit code {result.returncode}"
+                    if result.returncode < 0:
+                        try:
+                            status = f"killed by {signal.Signals(-result.returncode).name}"
+                        except ValueError:
+                            status = f"killed by signal {-result.returncode}"
+                    raise AssertionError(f"{mode}/{scenario} ({status}):\n{result.stdout}\n{result.stderr}")
                 assert "panicked at" not in result.stderr and "injected binding defect" not in result.stderr, result.stderr
                 count += 1
                 print(f"PASS {mode}/{scenario}", flush=True)
