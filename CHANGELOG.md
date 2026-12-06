@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.2](https://github.com/cpaikr/ytm/compare/v0.6.1...v0.6.2) (2026-12-06)
+
+### Bug Fixes
+
+* **python:** keep asyncio completions out of a finalizing interpreter ([1fb3048](https://github.com/cpaikr/ytm/commit/1fb3048ad711205877b831474bca90b0d5347d53))
+
 ## [0.6.1](https://github.com/cpaikr/ytm/compare/v0.6.0...v0.6.1) (2026-11-27)
 
 ### Bug Fixes
