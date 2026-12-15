@@ -213,7 +213,7 @@ check(pythonPackagePresent && !pythonWorkflowPresent, "Python foundation must ex
 equal(Object.keys(ciWorkflow.jobs || {}), ["python-candidate", "validate", "cli-metadata", "cli-archive", "cli-artifact-set", "cli-consumer", "native-consumer", "platform-gate"], "CI must contain validation, CLI artifacts, and native consumers only");
 equal(Object.keys(liveWorkflow.jobs || {}), ["rust-cli"], "live smoke must exercise only the standalone Rust CLI");
 equal(ciWorkflow.on?.push?.branches, ["main", "dev"], "CI pushes must cover only the long-lived main and integration branches");
-check(ciWorkflow.jobs?.validate?.["timeout-minutes"] === 20, "CI validation must have a bounded timeout");
+check(ciWorkflow.jobs?.validate?.["timeout-minutes"] === 35, "CI validation must have a bounded timeout");
 check(liveWorkflow.jobs?.["rust-cli"]?.["timeout-minutes"] === 20, "live smoke must have a bounded timeout");
 equal(ciWorkflow.jobs?.validate?.steps?.map((step) => step.name), [
   "Check out source",
