@@ -220,7 +220,7 @@ are private, and npm/PyPI publication is outside the release pipeline.
 The consumer [agent skill](skills/kisnet-ytm/SKILL.md) allows automatic selection
 for KIS-NET yield lookups, history retrieval, and bond-kind listing through the
 CLI or Node SDK when available in the agent’s skill catalog. Explicit
-`$kisnet-ytm` invocation remains supported.
+invocation uses `$kisnet-ytm` in Codex or `/kisnet-ytm` in Claude Code.
 
 ## Repository validation
 
