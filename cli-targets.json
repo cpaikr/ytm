@@ -21,7 +21,7 @@
     {
       "key": "linux-x64-gnu",
       "rustTarget": "x86_64-unknown-linux-gnu",
-      "runner": "ubuntu-24.04",
+      "runner": "blacksmith-2vcpu-ubuntu-2404",
       "os": "linux",
       "arch": "x64",
       "libc": "glibc",
@@ -33,7 +33,7 @@
     {
       "key": "linux-arm64-gnu",
       "rustTarget": "aarch64-unknown-linux-gnu",
-      "runner": "ubuntu-24.04-arm",
+      "runner": "blacksmith-2vcpu-ubuntu-2404-arm",
       "os": "linux",
       "arch": "arm64",
       "libc": "glibc",
@@ -56,7 +56,7 @@
     {
       "key": "windows-x64-msvc",
       "rustTarget": "x86_64-pc-windows-msvc",
-      "runner": "windows-2025",
+      "runner": "blacksmith-2vcpu-windows-2025",
       "os": "win32",
       "arch": "x64",
       "archiveFormat": "zip",

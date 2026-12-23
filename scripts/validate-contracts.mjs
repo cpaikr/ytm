@@ -300,11 +300,11 @@ equal(nativeTargets.targets?.map(({ buildTarget }) => buildTarget), [
   "x86_64-pc-windows-msvc"
 ], "native build targets must preserve the explicit Linux glibc floor");
 equal(nativeTargets.targets?.map(({ runner }) => runner), [
-  "ubuntu-24.04",
-  "ubuntu-24.04-arm",
+  "blacksmith-2vcpu-ubuntu-2404",
+  "blacksmith-2vcpu-ubuntu-2404-arm",
   "macos-15",
-  "windows-2025"
-], "native targets must use GitHub-hosted runners for every supported platform");
+  "blacksmith-2vcpu-windows-2025"
+], "native targets must use Blacksmith runners, and GitHub's runner for the macOS binary");
 check(nativeTargets.rootPackage === "packages/node", "native packaging must name the active root package");
 check(nativeTargets.nativePackageRoot === "packages/native", "native packaging must name the active native package root");
 check(new Set(nativeTargets.targets?.map(({ packageName }) => packageName)).size === expectedRustTargets.length, "every native target must have a unique npm package");

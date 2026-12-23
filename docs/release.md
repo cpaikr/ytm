@@ -31,8 +31,8 @@ Manual dispatch of [`ci.yml`](../.github/workflows/ci.yml) or
 builds and consumes every declared CLI, Node, and Python target without
 publication. The latter calls the same reusable CI workflow; automatic callers
 retain Linux-only coverage. The reusable Python candidate is reached only in
-manual full-platform mode. These runs retain native macOS, Windows, and ARM
-runners and the Python candidate's GitHub-hosted runners.
+manual full-platform mode. These runs use Blacksmith's native Linux, ARM, and
+Windows runners and GitHub's macOS runner.
 
 [`release.yml`](../.github/workflows/release.yml) is also manual-only. Dispatch
 on a branch certifies the full CLI candidate; dispatch on a version tag certifies

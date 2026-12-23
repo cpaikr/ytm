@@ -250,7 +250,7 @@ const linuxNativeCondition = "matrix.target.rust == 'x86_64-unknown-linux-gnu' |
 check(ciNativeJob?.["timeout-minutes"] === 20, "CI native consumers must have a bounded timeout");
 equal(ciMatrices.native.node, nativeTargets.validationNodeMajors, "CI native consumers must cover every declared Node major");
 equal(ciMatrices.native.target?.map(({ rust }) => rust), nativeTargets.targets.map(({ rustTarget }) => rustTarget), "CI native consumers must cover every supported target");
-equal(ciMatrices.native.target?.map(({ runner }) => runner), nativeTargets.targets.map(({ rustTarget, runner }) => rustTarget === "x86_64-unknown-linux-gnu" ? "blacksmith-2vcpu-ubuntu-2404" : runner), "CI native consumers must use the manifest runners");
+equal(ciMatrices.native.target?.map(({ runner }) => runner), nativeTargets.targets.map(({ runner }) => runner), "CI native consumers must use the manifest runners");
 equal(ciMatrices.native.target?.map(({ arch }) => arch), nativeTargets.targets.map(({ npmArch }) => npmArch), "CI native consumers must use the manifest architectures");
 equal(ciMatrices.native.target?.map(({ directory }) => directory), nativeTargets.targets.map(({ packageDirectory }) => packageDirectory), "CI native consumers must use the manifest package directories");
 const ciLinuxToolchain = findNamedStep(ciNativeJob, "Install pinned Linux native build toolchain");

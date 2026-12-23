@@ -48,7 +48,7 @@ export function validateCliManifest(manifest, linuxBuild) {
 function validateTarget(target) {
   if (!/^[a-z0-9-]+$/.test(target.key || "")) throw new Error(`Invalid CLI target key ${JSON.stringify(target.key)}.`);
   if (!/^[A-Za-z0-9_.-]+$/.test(target.rustTarget || "")) throw new Error(`${target.key} has an invalid Rust target.`);
-  if (!target.runner) throw new Error(`${target.key} must declare a GitHub-hosted runner.`);
+  if (!target.runner) throw new Error(`${target.key} must declare a runner.`);
   if (!new Set(["linux", "darwin", "win32"]).has(target.os)) throw new Error(`${target.key} has unsupported OS ${target.os}.`);
   if (!new Set(["x64", "arm64"]).has(target.arch)) throw new Error(`${target.key} has unsupported architecture ${target.arch}.`);
   const expectedFormat = target.os === "win32" ? "zip" : "tar.gz";
