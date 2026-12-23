@@ -12,14 +12,13 @@ export async function platformMatrices(full) {
   const { manifest, linuxBuild } = await loadCliReleasePolicy(process.cwd());
   const native = JSON.parse(readFileSync('native-targets.json', 'utf8'));
   const selected = target => full || target === 'x86_64-unknown-linux-gnu';
-  const runner = (target, fallback) => target === 'x86_64-unknown-linux-gnu' ? 'blacksmith-2vcpu-ubuntu-2404' : fallback;
   return {
     matrix: { include: manifest.targets.filter(t => selected(t.rustTarget)).map(t => ({
-      key: t.key, rust: t.rustTarget, runner: runner(t.rustTarget, t.runner), arch: t.arch,
+      key: t.key, rust: t.rustTarget, runner: t.runner, arch: t.arch,
       usesGlibcFloor: cliBuildPlan(manifest, linuxBuild, t.rustTarget).usesGlibcFloor
     })) },
     native: { node: native.validationNodeMajors, target: native.targets.filter(t => selected(t.rustTarget)).map(t => ({
-      rust: t.rustTarget, runner: runner(t.rustTarget, t.runner), arch: t.npmArch, directory: t.packageDirectory
+      rust: t.rustTarget, runner: t.runner, arch: t.npmArch, directory: t.packageDirectory
     })) }
   };
 }

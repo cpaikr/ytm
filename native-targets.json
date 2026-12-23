@@ -30,7 +30,7 @@
       "packageName": "@sjunepark/ytm-linux-x64-gnu",
       "packageDirectory": "linux-x64-gnu",
       "artifactFile": "ytm.linux-x64-gnu.node",
-      "runner": "ubuntu-24.04"
+      "runner": "blacksmith-2vcpu-ubuntu-2404"
     },
     {
       "rustTarget": "aarch64-unknown-linux-gnu",
@@ -41,7 +41,7 @@
       "packageName": "@sjunepark/ytm-linux-arm64-gnu",
       "packageDirectory": "linux-arm64-gnu",
       "artifactFile": "ytm.linux-arm64-gnu.node",
-      "runner": "ubuntu-24.04-arm"
+      "runner": "blacksmith-2vcpu-ubuntu-2404-arm"
     },
     {
       "rustTarget": "aarch64-apple-darwin",
@@ -61,7 +61,7 @@
       "packageName": "@sjunepark/ytm-win32-x64-msvc",
       "packageDirectory": "win32-x64-msvc",
       "artifactFile": "ytm.win32-x64-msvc.node",
-      "runner": "windows-2025"
+      "runner": "blacksmith-2vcpu-windows-2025"
     }
   ],
   "notSupportedAtCutover": [
