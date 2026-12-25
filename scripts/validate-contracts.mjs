@@ -273,6 +273,16 @@ check(nativeTargets.validationNodeMajors?.[0] === nativeTargets.minimumNodeMajor
 check(nativeTargets.validationNodeMajors?.every((major) => Number.isInteger(major) && major >= nativeTargets.minimumNodeMajor), "Node validation majors must stay within the supported range");
 equal(nativeTargets.linuxNativeBuild, {
   cargoZigbuildVersion: "0.23.0",
+  cargoZigbuildArchives: {
+    x86_64: {
+      url: "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.23.0/cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz",
+      sha256: "c636e4f72b6f40a40ddf0414c8c6056f78b87eea3be0edf01f08d65fa028a373"
+    },
+    aarch64: {
+      url: "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.23.0/cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz",
+      sha256: "5917d5416884cba0f23c2653016f7f2df2ec04e74eb6b259598fecc066f8c429"
+    }
+  },
   zigVersion: "0.14.1",
   glibcFloor: "2.28",
   zigArchives: {

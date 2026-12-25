@@ -49,7 +49,8 @@ const [
   cliArtifactTest,
   cliConsumerTest,
   nativeConsumerTest,
-  specification
+  specification,
+  validationTools
 ] = await Promise.all([
   readJson("package.json"),
   readJson("scripts/repository-validation.json"),
@@ -71,7 +72,8 @@ const [
   readFile("scripts/test-cli-release-artifacts.mjs", "utf8"),
   readFile("scripts/test-cli-release-consumer.mjs", "utf8"),
   readFile("scripts/test-native-consumer.mjs", "utf8"),
-  readFile("SPEC.md", "utf8")
+  readFile("SPEC.md", "utf8"),
+  readJson("scripts/validation-tools.json")
 ]);
 
 check(rootPackage.private === true, "root package must remain private");
@@ -226,11 +228,11 @@ equal(ciWorkflow.jobs?.validate?.steps?.map((step) => step.name), [
   "Validate repository"
 ], "CI validation must install its prerequisites and delegate the complete gate once");
 check(activeShell(findNamedStep(ciWorkflow.jobs?.validate, "Validate repository")) === "bun run validate", "CI must invoke the complete repository validation command exactly");
-const requiredValidationToolInstalls = [
-  "cargo install --locked --features cli cargo-about --version 0.9.2",
-  "cargo install --locked cargo-audit --version 0.22.2",
-  "cargo install --locked cargo-deny --version 0.19.0"
-];
+const installValidationTools = "node scripts/install-validation-tools.mjs";
+equal(validationTools.map(({ name, version }) => `${name} ${version}`), ["cargo-about 0.9.2", "cargo-audit 0.22.2", "cargo-deny 0.19.0"], "validation must pin its license, advisory and dependency policy tools");
+for (const { name, url, sha256 } of validationTools) {
+  check(url.startsWith("https://github.com/") && /^[0-9a-f]{64}$/.test(sha256), `${name} must be downloaded from its GitHub release and match a pinned checksum`);
+}
 const checkPythonValidation = (job) => {
   const setup = findNamedStep(job, "Set up Python");
   check(setup?.uses === "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1" && setup?.with?.["python-version"] === "3.11", "workspace validation must provision CPython 3.11 with the pinned action");
@@ -239,8 +241,7 @@ const checkPythonValidation = (job) => {
 };
 checkPythonValidation(ciWorkflow.jobs?.validate);
 
-const ciValidationToolInstall = activeShell(findNamedStep(ciWorkflow.jobs?.validate, "Install pinned validation tools"));
-for (const install of requiredValidationToolInstalls) check(ciValidationToolInstall.includes(install), `CI validation must install ${install}`);
+check(activeShell(findNamedStep(ciWorkflow.jobs?.validate, "Install pinned validation tools")) === installValidationTools, "CI validation must install the pinned validation tools");
 const liveSmoke = activeShell(findNamedStep(liveWorkflow.jobs?.["rust-cli"], "Run live smoke"));
 check(liveSmoke.includes('target/debug/ytm matrix') && liveSmoke.includes("--fallback previous-available") && liveSmoke.includes("jq -e"), "live smoke must use bounded fallback through the standalone Rust CLI");
 const ciNativeJob = ciWorkflow.jobs?.["native-consumer"];
@@ -335,7 +336,7 @@ equal(Object.keys(releaseWorkflow.jobs), ['verify', 'cli_metadata', 'cli_archive
 const verify = releaseWorkflow.jobs.verify;
 check(activeShell(findNamedStep(verify, 'Validate repository')) === 'bun run validate', 'tagged source must pass the complete repository gate');
 checkPythonValidation(verify);
-for (const install of requiredValidationToolInstalls) check(activeShell(findNamedStep(verify, 'Install pinned validation tools')).includes(install), `release source verification must install ${install}`);
+check(activeShell(findNamedStep(verify, 'Install pinned validation tools')) === installValidationTools, 'release source verification must install the pinned validation tools');
 check(activeShell(findNamedStep(verify, 'Verify version and tag identity')).includes('release-version.mjs check "$RELEASE_TAG"'), 'tag identity must be reconciled before building');
 check(verify.outputs?.source_sha === '${{ github.sha }}', 'release jobs must share the immutable workflow SHA');
 const sourceRef = '${{ needs.verify.outputs.source_sha }}';
