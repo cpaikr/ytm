@@ -23,7 +23,9 @@ from the CLI and Node manifests unless the initiating event is manual dispatch.
 runs the complete repository gate (including Python wheel consumers), inspects
 and executes the Linux CLI archive, and tests exact Node tarballs on the
 declared Node versions. Only the complete CLI set, installer consumers, and
-cross-platform Python candidate are skipped in this mode.
+cross-platform Python candidate are skipped in this mode. Automatic runs reuse
+registry crates compiled by an earlier run. Manual and release runs compile
+everything.
 
 Cross-platform builds are a manual-only cost exception for release certification.
 Manual dispatch of [`ci.yml`](../.github/workflows/ci.yml) or

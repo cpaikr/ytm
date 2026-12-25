@@ -224,6 +224,7 @@ equal(ciWorkflow.jobs?.validate?.steps?.map((step) => step.name), [
   "Install frozen JavaScript dependencies",
   "Set up Python",
   "Select Python for workspace and wheel validation",
+  "Restore compiled dependencies",
   "Install pinned validation tools",
   "Validate repository"
 ], "CI validation must install its prerequisites and delegate the complete gate once");
@@ -242,6 +243,10 @@ const checkPythonValidation = (job) => {
 checkPythonValidation(ciWorkflow.jobs?.validate);
 
 check(activeShell(findNamedStep(ciWorkflow.jobs?.validate, "Install pinned validation tools")) === installValidationTools, "CI validation must install the pinned validation tools");
+for (const name of ["validate", "cli-archive", "native-consumer"]) {
+  const cache = findNamedStep(ciWorkflow.jobs?.[name], "Restore compiled dependencies");
+  check(/^Swatinem\/rust-cache@[0-9a-f]{40}$/.test(cache?.uses || "") && cache?.if === "github.event_name != 'workflow_dispatch'", `${name} must pin its dependency cache and leave it out of manual certification runs`);
+}
 const liveSmoke = activeShell(findNamedStep(liveWorkflow.jobs?.["rust-cli"], "Run live smoke"));
 check(liveSmoke.includes('target/debug/ytm matrix') && liveSmoke.includes("--fallback previous-available") && liveSmoke.includes("jq -e"), "live smoke must use bounded fallback through the standalone Rust CLI");
 const ciNativeJob = ciWorkflow.jobs?.["native-consumer"];
@@ -345,6 +350,7 @@ for (const [name, job] of Object.entries(releaseWorkflow.jobs)) {
   const checkout = job.steps.find(step => step.uses?.startsWith('actions/checkout@'));
   check(checkout?.with?.ref === (name === 'verify' ? '${{ github.sha }}' : sourceRef), `${name} must check out the exact verified source`);
   check(checkout?.with?.['persist-credentials'] === false, `${name} must not retain checkout credentials`);
+  check(!job.steps.some(step => /cache@/.test(step.uses || '')), `${name} must build releases without a cache`);
   for (const step of job.steps.filter(step => step.uses)) check(/@[0-9a-f]{40}$/.test(step.uses), `${name} actions must be commit-pinned`);
   check(name === 'publish' || job.permissions?.contents !== 'write', `${name} must not publish`);
 }
