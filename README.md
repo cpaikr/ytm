@@ -232,6 +232,11 @@ bun install --frozen-lockfile
 PYO3_PYTHON="$(command -v python3.11)" bun run validate
 ```
 
+CI and the release workflow fetch the same tool versions as ready-made Linux
+builds, pinned by checksum in
+[`scripts/validation-tools.json`](scripts/validation-tools.json). Change a version
+there and above together.
+
 `bun run validate` is the complete uncredentialed repository gate used by local
 development, ordinary CI, and immutable tagged-source validation. It covers
 contracts and generated files, version and release policy, formatting, linting,
