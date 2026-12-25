@@ -57,6 +57,18 @@ jobs:
           python -c 'import sys; assert sys.version_info[:2] == (3, 11)'
           echo "PYO3_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
 
+      # Holds registry crates only: Cargo rebuilds everything in this repository,
+      # and audit and deny fetch their advisories. Manual runs certify every
+      # platform, so they compile from nothing. release.yml has no cache at all.
+      - name: Restore compiled dependencies
+        if: github.event_name != 'workflow_dispatch'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: false
+          workspaces: |
+            .
+            tests/rust-sdk-consumer
+
       - name: Install pinned validation tools
         run: node scripts/install-validation-tools.mjs
 
@@ -123,6 +135,12 @@ jobs:
 
       - name: Install Rust target
         run: rustup target add "$RUST_TARGET"
+
+      - name: Restore compiled dependencies
+        if: github.event_name != 'workflow_dispatch'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: false
 
       - name: Build standalone CLI artifact
         run: node scripts/build-cli-artifact.mjs "$RUST_TARGET"
@@ -246,6 +264,12 @@ jobs:
 
       - name: Install Rust target
         run: rustup target add ${{ matrix.target.rust }}
+
+      - name: Restore compiled dependencies
+        if: github.event_name != 'workflow_dispatch'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          cache-bin: false
 
       - name: Build production native artifact
         run: node scripts/build-native-artifact.mjs ${{ matrix.target.rust }}
