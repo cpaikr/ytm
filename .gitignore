@@ -10,3 +10,7 @@ __pycache__/
 .pi/
 .agents/
 .DS_Store
+
+# Keep local skill backups out of new commits.
+/.sjskills/quarantine/
+/.sjskills/recovery/
