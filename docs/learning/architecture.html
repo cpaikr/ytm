@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YTM | Which date does this rate belong to?</title>
+<style>
+:root{--ink:#172737;--sub:#45596b;--rule:#bfccd2;--paper:#fdfefd;--wash:#f0f4f5;--accent:#1e5569;--soft:#e0f0f5;--deep:#102b3a;--gold:#ffe194;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);scroll-padding-top:1.5rem;scrollbar-color:var(--accent) var(--wash)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol,dl,dd,fieldset{margin:0}
+body{line-height:1.65;font-size:clamp(1rem,.96rem + .22vw,1.14rem);overflow-wrap:anywhere}
+a,summary{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+summary{font-size:.92rem;font-weight:650;cursor:pointer;padding-block:.55rem}
+summary:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+::selection{background:var(--gold);color:var(--ink)}
+button,code,kbd,samp,pre,select,input,table,svg,text,output{font:inherit;font-variant-numeric:inherit}
+button,select,input{accent-color:var(--accent);caret-color:var(--accent)}
+code,kbd,samp{font-weight:600;font-size:.95em}
+b,strong{font-weight:690}
+h1,h2,h3{line-height:1.15;font-weight:720;text-wrap:balance}
+h1{font-size:clamp(2.18rem,5.2vw,4.4rem);max-width:22ch;letter-spacing:-.033em;margin:.31em 0 .38em}
+h2{font-size:clamp(1.68rem,3.2vw,2.52rem);letter-spacing:-.029em;max-width:29ch}
+h3{font-size:1.27em;letter-spacing:-.016em;margin:2rem 0 .6rem}
+p{max-width:68ch;text-wrap:pretty}
+p+p,ul+p,ol+p,p+ul,p+ol,details+p{margin-top:.94em}
+.frame{max-width:1140px;margin:auto;padding:0 clamp(1.125rem,4.7vw,3.75rem)}
+.mast{display:flex;align-items:baseline;gap:1rem;justify-content:space-between;border-block-end:2px solid var(--ink);font-size:.92rem;padding:1.1rem 0 .89rem}
+.mast b{color:var(--accent);font-weight:750;letter-spacing:-.012em}
+header{padding:clamp(1.6rem,4.5vw,4rem) 0 2.1rem}
+.mast b{display:flex;gap:.65rem;align-items:center}.mast b svg{width:1.65rem;height:1.65rem}.lead{font-size:clamp(1.14rem,1rem + .7vw,1.47rem);line-height:1.45;max-width:63ch}
+.opening{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(1.6rem,4vw,3.8rem)}
+.opening h1{font-size:clamp(2.1rem,4.3vw,3.65rem);margin-top:0}
+.opening .lead{font-size:clamp(1.11rem,.97rem + .5vw,1.34rem)}
+.opening figure{margin:0;min-width:0;justify-self:stretch}
+.opening figure>svg{width:100%;height:auto;max-height:320px;display:block;background:var(--soft)}
+.opening figcaption{font-size:.89rem;line-height:1.48}
+@media(max-width:780px){.opening{display:block}.opening figure{max-width:480px;margin:1.4rem auto 0}.opening h1{font-size:clamp(2.1rem,6.1vw,2.8rem)}}
+.edition{display:flex;flex-wrap:wrap;gap:.24rem .8rem;align-items:baseline;margin-top:1.65rem;font-size:.88rem;color:var(--sub);line-height:1.5}
+.edition time{font-weight:670}
+.scope{margin-top:.27rem;line-height:1.58;color:var(--sub);font-size:.89rem;max-width:96ch}
+.layout{display:grid;grid-template-columns:minmax(11.3rem,1fr) minmax(0,3.72fr);align-items:start;gap:clamp(1.75rem,4vw,4rem);padding-bottom:2.5rem}
+nav{position:sticky;top:1.3rem;border-top:1px solid var(--rule);padding-top:.85rem;line-height:1.35;font-size:.94rem}
+nav strong{font-size:1.02rem}
+nav ol{list-style:none;padding:0;margin-top:.47rem}
+nav a{display:block;padding:.5rem 0;text-decoration:none;color:var(--sub)}
+nav a:hover,nav a[aria-current]{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px}
+nav a[aria-current]{font-weight:680}
+article{min-width:0}
+section{border-top:1px solid var(--rule);padding:clamp(2rem,4vw,3.6rem) 0}
+section:first-child{padding-top:.7rem}
+section>h2{margin-bottom:1.06rem}
+section>ol,section>ul{padding-inline-start:1.35em;max-width:68ch}
+section>ol li,section>ul li{margin-block:.42em;padding-left:.25em}
+li::marker{color:var(--accent);font-weight:650}
+figure{margin:1.5rem 0}
+figcaption{font-size:.91rem;line-height:1.52;margin-top:.65rem;max-width:78ch;color:var(--sub)}
+.flow{background:var(--wash);padding:1.12rem clamp(.85rem,2.9vw,1.65rem)}
+.flow ol{list-style:none;padding:0}
+.flow li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:0 1.3rem;align-items:center;font-size:.94rem;line-height:1.48}
+.flow li>strong{padding:.6rem .65rem;background:var(--paper);border:1px solid var(--accent);color:var(--accent);text-align:center}
+.flow .via{display:flex;align-items:center;gap:.65rem;font-size:.82rem;color:var(--sub);grid-column:1/-1;padding:.06rem 0 .17rem calc(17.54% - .46rem);font-weight:590}
+.via svg{flex:none;width:.92rem;height:2rem;color:var(--accent)}
+.matrix{width:100%;border-collapse:collapse;text-align:left;line-height:1.45;font-size:.95rem}
+.matrix td,.matrix th{vertical-align:top;padding:.72rem .67rem;border-bottom:1px solid var(--rule)}
+.matrix th[scope=col]{border-top:2px solid var(--accent);background:var(--soft);color:var(--accent)}
+.matrix th[scope=row]{font-weight:670}
+.matrix .emph{background:var(--wash)}
+.answer{margin:1.4rem 0;background:var(--soft);padding:.45rem 1.24rem .55rem}
+.answer summary{font-size:1em}
+.answer p{padding:.35rem 0 .64rem;font-size:.97em}
+.sources{margin-top:1.5rem;border-top:1px dashed var(--rule)}
+.sources summary{font-size:.89rem;font-weight:590}
+.sources ul{list-style:none;padding:0 0 .4rem}
+.sources li{line-height:1.48;font-size:.91rem;padding:.4rem 0;color:var(--sub)}
+.sources a{display:block;font-weight:640}
+.lab{margin-top:1.6rem;background:var(--wash);padding:clamp(1rem,2.8vw,1.6rem);border-top:3px solid var(--accent)}
+.lab h3{margin:0 0 .8rem;font-size:1.14em}
+.lab p{line-height:1.54}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem .45rem;margin:1.05rem 0}
+button,select{border:1px solid var(--sub);background:var(--paper);color:var(--ink);padding:.64rem .83rem;font-size:.94rem;font-weight:620;cursor:pointer;min-height:44px;line-height:1.35;border-radius:5px;max-width:100%}
+button:hover:not(:disabled),select:hover{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}
+button[aria-pressed=true]::before{content:"";display:inline-block;border:1px solid currentColor;width:.48em;height:.48em;vertical-align:.07em;margin-right:.49em;border-radius:50%;background:currentColor}
+button:disabled{opacity:.58;cursor:default}
+.readout{background:var(--paper);padding:1.06rem 1.12rem}
+.readout dl{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:.6rem;margin-bottom:.88rem;padding-bottom:.95rem;border-bottom:1px solid var(--rule)}
+dt{font-weight:540;color:var(--sub);font-size:.86rem}
+dd{font-weight:710;color:var(--accent);line-height:1.3;font-size:1.06em;margin-top:.18rem}
+.readout p{font-size:.98rem}
+.readout p+p{margin-top:.5rem}
+.jsOnly{display:none}
+html.ready .jsOnly{display:block}
+.facts{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,2.8fr);border-top:2px solid var(--accent);margin:1.35rem 0}
+.facts dt,.facts dd{font-size:.95rem;margin:0;padding:.78rem .5rem;color:var(--ink);border-bottom:1px solid var(--rule);line-height:1.52}
+.facts dt{font-weight:670;color:var(--accent)}
+.facts dd{font-weight:400}
+footer{border-top:2px solid var(--ink);padding:1.35rem 0 3.25rem;display:flex;gap:1rem;justify-content:space-between;color:var(--sub);font-size:.92rem}
+@media(max-width:880px){
+.layout{display:block}nav{position:static;padding-bottom:1.3rem}nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2rem}section:first-child{padding-top:2rem}
+}
+@media(max-width:610px){
+.mast{font-size:.86rem}.mast span{text-align:right}nav{font-size:.9rem}nav a{padding:.62rem 0}
+.flow li{display:block;font-size:.94rem}.flow li>strong{display:block;text-align:left;padding:.5rem .65rem}.flow .via{padding-left:.9rem}.flow li>span:not(.via){display:block;margin:.42rem .23rem 0}
+.matrix,.matrix tbody,.matrix tr{display:block}
+.matrix thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.matrix td,.matrix th[scope=row]{display:block;border:0;padding:.35rem .6rem}
+.matrix th[scope=row]{background:var(--soft);color:var(--accent);border-top:1px solid var(--accent);padding:.55rem .6rem}
+.matrix td::before{display:block;content:attr(data-k);font-weight:660;color:var(--sub);font-size:.83rem;margin-bottom:.11rem}
+.matrix tr{padding-bottom:.7rem}
+.readout dl{display:flex;flex-direction:column;gap:.55rem}.readout dl div{display:flex;justify-content:space-between;gap:.8rem}.readout dd{margin:0;text-align:right;font-size:1rem}
+.facts{display:block}.facts dt{border:0;padding-bottom:.1rem}.facts dd{padding-top:.1rem}
+}
+@media(max-width:365px){nav ol{grid-template-columns:auto}.mast{flex-wrap:wrap;gap:.18rem}.readout dl div{display:block}.readout dd{text-align:left}}
+@media print{.mast,section,footer{break-inside:auto}nav,.jsOnly,footer a{display:none!important}.layout{display:block}.frame{width:auto;padding:0}body{font-size:11pt}h1{font-size:26pt}h2{font-size:19pt}section{padding:1.6rem 0}h1,h2,h3,summary{break-after:avoid}tr,.answer,.flow li,.readout{break-inside:avoid}header{padding:1.2rem 0}a{color:inherit}}
+</style></head>
+<body><div class="frame" id="top">
+<div class="mast"><b><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 4v20h20 M7 17l5-5 4 2 7-8 M19 6h4v4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>YTM</b><span>Architecture lesson</span></div>
+<header><div class="opening"><div><h1>Which date does this rate belong to?</h1>
+<p class="lead">Ask for a curve on September 28. The latest earlier row in our sample is September 26. Three different dates can be checked with a single yearly file. When can the library return that older row?</p></div><figure><svg viewBox="0 0 440 217" role="img" aria-label="September 28 and September 27 are absent. A two-day lookback reaches the September 26 observation."><text x="20" y="30" style="font-size:18px;font-weight:720" text-anchor="start" fill="var(--accent)">One CSV for 2025</text><rect x="18" y="58" width="120" height="84" rx="3" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/><text x="78" y="91" style="font-size:19px;font-weight:700" text-anchor="middle" fill="var(--ink)">Sep 28</text><text x="78" y="119" style="font-size:16px;font-weight:600" text-anchor="middle" fill="var(--sub)">No row</text><path d="M141 100h14l-5-5m5 5-5 5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="159" y="58" width="120" height="84" rx="3" fill="#fff" stroke="var(--accent)" stroke-width="1.4"/><text x="219" y="91" style="font-size:19px;font-weight:700" text-anchor="middle" fill="var(--ink)">Sep 27</text><text x="219" y="119" style="font-size:16px;font-weight:600" text-anchor="middle" fill="var(--sub)">No row</text><path d="M282 100h14l-5-5m5 5-5 5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><rect x="300" y="58" width="120" height="84" rx="3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4"/><text x="360" y="91" style="font-size:19px;font-weight:700" text-anchor="middle" fill="#fff">Sep 26</text><text x="360" y="119" style="font-size:16px;font-weight:600" text-anchor="middle" fill="#fff">Found</text><path d="M78 150v17h282v-17" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /><text x="219" y="196" style="font-size:17px;font-weight:660" text-anchor="middle" fill="var(--accent)">Two prior days allowed</text></svg><figcaption>The initial date is always checked. A lookback of two allows three date probes in total.</figcaption></figure></div>
+<div class="edition"><time datetime="2026-12-25">2026-12-25</time><a href="https://github.com/cpaikr/ytm/commit/f3b177ecb225e835355bbce078972ac7ac7829cb">f3b177ecb225e835355bbce078972ac7ac7829cb</a></div>
+<p class="scope">The shared Rust core, KIS-NET matrices and US Treasury par curves. Dates and yields here illustrate software behavior using test data. This snapshot excludes later changes.</p></header>
+<main class="layout"><nav aria-label="Chapters"><strong>In this lesson</strong><ol><li><a href="#routes">Two sources</a></li><li><a href="#lookup">Three dates, one file</a></li></ol></nav>
+<article><section id="routes"><h2>What can one Rust core share?</h2>
+<p>The <code>ytm</code> executable, the Rust SDK and the Node and Python bindings converge on the same Rust services. They share date types and retrieval controls. The shape of the source decides what a lookup costs.</p><figure><table class="matrix"><thead><tr><th scope="col">Stage</th><th scope="col">KIS-NET matrix</th><th scope="col">Treasury par curve</th></tr></thead><tbody><tr><th scope="row">Request</th><td data-k="KIS-NET matrix">Use a base date and a kind. Resolve the kind and POST a matrix request.</td><td data-k="Treasury par curve">Normalize and deduplicate dates. GET a CSV for each needed calendar year.</td></tr><tr><th scope="row">Parse</th><td data-k="KIS-NET matrix">Read the selected Nexacro XML dataset. Convert each pricing group to a <code>MatrixRow</code>.</td><td data-k="Treasury par curve">Index each observation by date and put its published maturities in order.</td></tr><tr><th scope="row">Return</th><td data-k="KIS-NET matrix">A matrix contains a kind, rows and date resolution. History can resolve each date and kind separately.</td><td data-k="Treasury par curve">A <code>TreasuryCurveResult</code> has an entry per requested date and counts available and unavailable entries.</td></tr></tbody></table><figcaption>A tenor is a maturity such as three months. A curve has one sequence of tenors for a date. A matrix has a sequence for each pricing group.</figcaption></figure><p>KIS-NET keeps three views of a cell. The key <code>m3</code> maps to <code>3M</code>. For the padded text “&nbsp;&nbsp;&nbsp;2.500”, <code>yields["3M"]</code> holds 2.5 while <code>yield_text["3M"]</code> and <code>raw["m3"]</code> keep every space. An empty string or an exact dash yields no numeric value. A trailing space after the digits fails validation. This costs extra storage but lets a caller audit the conversion.</p>
+<details class="sources"><summary>Check the source on GitHub</summary><ul><li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-cli/src/lib.rs#L1098-L1121">crates/ytm-cli/src/lib.rs, lines 1098-1121</a>Find the CLI dispatch into the shared operations.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-node/src/lib.rs#L244-L276">crates/ytm-node/src/lib.rs, lines 244-276</a>Trace the Node adapter.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-python/src/lib.rs#L400-L417">crates/ytm-python/src/lib.rs, lines 400-417</a>Check the equivalent Python bridge.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/service.rs#L642-L710">crates/ytm-core/src/service.rs, lines 642-710</a>Kind resolution precedes the matrix POST and XML parse.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/model.rs#L285-L325">crates/ytm-core/src/model.rs, lines 285-325</a>Compare MatrixResult, DateResolution and the three maps.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/model.rs#L359-L375">crates/ytm-core/src/model.rs, lines 359-375</a>Follow the fixed key-to-maturity mapping.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/service.rs#L907-L946">crates/ytm-core/src/service.rs, lines 907-946</a>See exactly which strings become missing or numeric.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/service.rs#L1310-L1342">crates/ytm-core/src/service.rs, lines 1310-1342</a>Compare leading padding with invalid whitespace.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/mod.rs#L118-L175">crates/ytm-core/src/treasury/mod.rs, lines 118-175</a>The curve carries one published list of tenors.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/model.rs#L498-L506">crates/ytm-core/src/model.rs, lines 498-506</a>Check normalization of a date list.</li>
+</ul></details></section>
+<section id="lookup"><h2>Where does the date actually change?</h2>
+<p>The default policy is <code>Exact</code>. With <code>PreviousAvailable</code>, the caller chooses a window of 1 to 31 prior calendar days, with 10 as the default window. During one Treasury call a <code>BTreeMap</code> maps year to <code>YearFile</code>. Each file has a second map from <code>BaseDate</code> to a vector of <code>TreasuryTenor</code> values.</p><figure><div class="flow"><ol><li><strong>Request</strong><span>Ask for 2025-09-28 with two prior days allowed.</span><span class="via"><svg viewBox="0 0 16 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M8 1v32M2 26l6 7 6-7"/></svg>Year key 2025</span></li><li><strong>YearFile</strong><span>Parse the CSV once. The only observation in this example is 09/26/2025 with a three-month value of 3.00.</span><span class="via"><svg viewBox="0 0 16 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M8 1v32M2 26l6 7 6-7"/></svg>Probe Sep 28, 27 and 26 in order</span></li><li><strong>DateResolution</strong><span>Keep the requested date, the three attempted dates and a resolved date of September 26. Set used_fallback to true.</span></li></ol></div><figcaption>The cache belongs to this call. A new process makes its own retrieval. Looking across New Year can require a second file.</figcaption></figure><div class="lab jsOnly" data-cases="[[&quot;Exact&quot;, [&quot;1&quot;, &quot;1&quot;, &quot;Unavailable&quot;], &quot;Stop on September 28&quot;, &quot;The 26th is already in memory. Policy still forbids returning it.&quot;], [&quot;One prior day&quot;, [&quot;2&quot;, &quot;1&quot;, &quot;Unavailable&quot;], &quot;The window ends on the 27th&quot;, &quot;Both lookups miss. The service returns an unavailable entry with the attempted dates.&quot;], [&quot;Two prior days&quot;, [&quot;3&quot;, &quot;1&quot;, &quot;Sep 26&quot;], &quot;An older observation qualifies&quot;, &quot;The returned three-month field has numeric value 3 and source text 3.00.&quot;], [&quot;Three prior days&quot;, [&quot;3&quot;, &quot;1&quot;, &quot;Sep 26&quot;], &quot;The fourth probe is unnecessary&quot;, &quot;The first available row ends the search.&quot;], [&quot;Blank cell&quot;, [&quot;1&quot;, &quot;1&quot;, &quot;Sep 28&quot;], &quot;The date exists&quot;, &quot;This available row carries a null three-month yield. It is not filled from the 26th.&quot;], [&quot;Bad number&quot;, [&quot;Aborted&quot;, &quot;1&quot;, &quot;Format error&quot;], &quot;The yearly file cannot be trusted&quot;, &quot;An invalid number fails parsing. The operation ends before a fallback row can be selected.&quot;]]" data-start="2"><h3>Change the lookback or the row</h3><p>Each trial starts with a fresh transport holding the same synthetic September 26 row. The final two trials add a September 28 row.</p><div class="controls" role="group" aria-label="Change the lookback or the row"><button type="button" aria-pressed="false">Exact</button><button type="button" aria-pressed="false">One prior day</button><button type="button" aria-pressed="false">Two prior days</button><button type="button" aria-pressed="false">Three prior days</button><button type="button" aria-pressed="false">Blank cell</button><button type="button" aria-pressed="false">Bad number</button></div><div class="readout" aria-live="polite" aria-atomic="true"><dl style="--cols:3"><div><dt>Probes</dt><dd></dd></div><div><dt>CSV reads</dt><dd></dd></div><div><dt>Outcome</dt><dd></dd></div></dl><p><strong></strong></p><p></p></div></div><p>Only confirmed absence justifies trying another date. A blank yield on an existing row stays blank. A malformed year file aborts the operation. A transient HTTP failure can cause the transport to retry the same request within its deadline. That retry changes the attempt count while leaving the requested date untouched.</p><details class="answer"><summary>Could a single missing date cause a second download?</summary><p>Yes. A January 1 lookup can fall back to December 31 in a different year. The service checks the selection and its possible windows up front and rejects calls that could touch more than eight years.</p></details><p><strong>Verification.</strong> The six examples ran against the core with an in-memory yearly transport. Another 28 focused Rust tests passed. Neither market service was contacted. The language adapters were traced in source.</p>
+<details class="sources"><summary>Check the source on GitHub</summary><ul><li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/model.rs#L7-L8">crates/ytm-core/src/model.rs, lines 7-8</a>Read the lookback constants.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/model.rs#L179-L205">crates/ytm-core/src/model.rs, lines 179-205</a>Exact and bounded prior-date modes are distinct.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/mod.rs#L254-L297">crates/ytm-core/src/treasury/mod.rs, lines 254-297</a>The outer loop counts requested dates. The inner loop probes observations.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/parse.rs#L32-L48">crates/ytm-core/src/treasury/parse.rs, lines 32-48</a>Read the year index and empty-body case.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/parse.rs#L108-L134">crates/ytm-core/src/treasury/parse.rs, lines 108-134</a>See the distinct blank and invalid-number branches.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/mod.rs#L302-L357">crates/ytm-core/src/treasury/mod.rs, lines 302-357</a>Inspect the resolved entry and counts.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/mod.rs#L360-L376">crates/ytm-core/src/treasury/mod.rs, lines 360-376</a>A yearly request shares the operation deadline.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/transport.rs#L200-L253">crates/ytm-core/src/transport.rs, lines 200-253</a>Retry the eligible request inside the remaining time.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/tests.rs#L171-L193">crates/ytm-core/src/treasury/tests.rs, lines 171-193</a>Observe the year boundary and a weekend in one call.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/mod.rs#L384-L407">crates/ytm-core/src/treasury/mod.rs, lines 384-407</a>Review the preflight year bound.</li>
+<li><a href="https://github.com/cpaikr/ytm/blob/f3b177ecb225e835355bbce078972ac7ac7829cb/crates/ytm-core/src/treasury/tests.rs#L525-L546">crates/ytm-core/src/treasury/tests.rs, lines 525-546</a>A test checks that oversized selections stop before I/O.</li>
+</ul></details></section></article></main>
+<footer><strong>YTM</strong><a href="#top">Back to the beginning</a></footer>
+</div>
+<script>
+document.querySelectorAll('[data-cases]').forEach(box=>{
+  const data=JSON.parse(box.dataset.cases), out=box.querySelector('.readout'), btns=[...box.querySelectorAll('button')];
+  function pick(i){
+    const [label,vals,title,note]=data[i];
+    btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    out.querySelectorAll('dd').forEach((d,j)=>d.textContent=vals[j]);
+    out.querySelector('strong').textContent=title;
+    out.querySelector('p:last-child').textContent=note;
+  }
+  btns.forEach((b,j)=>b.addEventListener('click',()=>pick(j)));
+  pick(Number(box.dataset.start||0));
+});
+document.documentElement.classList.add('ready');
+const chapters=[...document.querySelectorAll('article section')],links=[...document.querySelectorAll('nav a')];
+function mark(){const current=chapters.filter(s=>s.getBoundingClientRect().top<innerHeight*.34).pop()||chapters[0];links.forEach(a=>a.hash==='#'+current.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
+mark();addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
+</script></body></html>
